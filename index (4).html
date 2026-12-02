@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8fc">
+  <meta name="description" content="پاکستان کے اہم مارکیٹ نرخ — سونا، چاندی، امریکی ڈالر اور پٹرول۔">
+  <title>پاکستان ریٹ ٹریکر | Pakistan Rate Tracker</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #718198;
+      --blue: #2878e8;
+      --green: #159b72;
+      --surface: #ffffff;
+      --page: #f4f8fc;
+      --border: #e8eef5;
+      --shadow: 0 12px 32px rgba(34, 66, 104, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(40, 120, 232, 0.08), transparent 34rem),
+        radial-gradient(ellipse at 0% 50%, rgba(21, 155, 114, 0.06), transparent 30rem),
+        var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 8px 18px rgba(40, 120, 232, 0.2);
+      color: white;
+      font-size: 23px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-caption {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .language-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .language-button:hover {
+      transform: translateY(-2px);
+      border-color: #b8cce4;
+    }
+
+    main {
+      padding-block: 34px 52px;
+    }
+
+    .hero {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(21, 155, 114, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .date-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 15px 18px;
+      border: 1px solid rgba(232, 238, 245, 0.9);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .date-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .date-value {
+      margin-top: 3px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .demo-badge {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #fff6df;
+      color: #966a0c;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .rate-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .rate-card::after {
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      content: "";
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .rate-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(34, 66, 104, 0.14);
+    }
+
+    .rate-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .asset-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 15px;
+      background: #edf5ff;
+      font-size: 24px;
+    }
+
+    .rate-card:nth-child(2) .asset-icon {
+      background: #f3f1ff;
+    }
+
+    .rate-card:nth-child(3) .asset-icon {
+      background: #ebfaf4;
+    }
+
+    .rate-card:nth-child(4) .asset-icon {
+      background: #fff4e8;
+    }
+
+    .market-tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #f2f6fa;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .asset-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .asset-detail {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price {
+      margin: 20px 0 5px;
+      color: var(--ink);
+      font-size: clamp(24px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      white-space: nowrap;
+    }
+
+    .unit {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .trend.up {
+      color: #11845f;
+    }
+
+    .trend.down {
+      color: #d34e5b;
+    }
+
+    .trend-arrow {
+      font-size: 14px;
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 22px;
+      padding: 15px 17px;
+      border: 1px solid #dceaf8;
+      border-radius: 15px;
+      background: #eef6ff;
+      color: #48617e;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .notice-icon {
+      flex: 0 0 auto;
+      font-size: 16px;
+    }
+
+    footer {
+      padding-block: 20px 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .rates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 440px);
+      }
+
+      .topbar {
+        padding-block: 16px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        border-radius: 13px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .brand-caption {
+        font-size: 10px;
+      }
+
+      .language-button {
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+
+      main {
+        padding-block: 25px 36px;
+      }
+
+      .hero {
+        margin-bottom: 23px;
+      }
+
+      .intro {
+        font-size: 14px;
+      }
+
+      .date-panel {
+        align-items: flex-start;
+        padding: 13px;
+      }
+
+      .demo-badge {
+        max-width: 125px;
+        text-align: center;
+      }
+
+      .rates-grid {
+        gap: 12px;
+      }
+
+      .rate-card {
+        padding: 16px;
+        border-radius: 17px;
+      }
+
+      .card-top {
+        margin-bottom: 17px;
+      }
+
+      .asset-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+      }
+
+      .asset-name {
+        font-size: 15px;
+      }
+
+      .price {
+        margin-top: 16px;
+        font-size: clamp(21px, 6vw, 27px);
+      }
+
+      .market-tag {
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="container topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">📊</div>
+      <div>
+        <p class="brand-name" data-i18n="brand">پاکستان ریٹ ٹریکر</p>
+        <p class="brand-caption" data-i18n="brandCaption">پاکستان کے اہم مارکیٹ نرخ</p>
+      </div>
+    </div>
+
+    <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">
+      <span aria-hidden="true">🌐</span>
+      <span id="languageButtonText">English</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-i18n="eyebrow">مارکیٹ اپڈیٹ</span>
+      </div>
+      <h1 id="pageTitle" data-i18n="title">پاکستان کے آج کے ریٹس</h1>
+      <p class="intro" data-i18n="intro">
+        سونا، چاندی، امریکی ڈالر اور پٹرول کے تازہ ترین نرخ ایک ہی جگہ دیکھیں۔
+      </p>
+    </section>
+
+    <section class="date-panel" aria-label="Date">
+      <div>
+        <div class="date-label" data-i18n="todayLabel">آج کی تاریخ</div>
+        <div class="date-value" id="todayDate"></div>
+      </div>
+      <span class="demo-badge" data-i18n="demoBadge">نمونہ نرخ</span>
+    </section>
+
+    <section class="rates-grid" aria-label="Market rates">
+      <article class="rate-card">
+        <div class="card-top">
+          <div class="asset-icon" aria-hidden="true">🪙</div>
+          <span class="market-tag" data-i18n="marketTag">پاکستان</span>
+        </div>
+        <h2 class="asset-name" data-i18n="goldName">سونا — 24 قیراط</h2>
+        <p class="asset-detail" data-i18n="goldDetail">خالص سونا</p>
+        <div class="price" id="goldPrice"></div>
+        <div class="unit" data-i18n="goldUnit">فی تولہ</div>
+        <div class="trend up">
+          <span class="trend-arrow" aria-hidden="true">▲</span>
+          <span data-i18n="goldTrend">گزشتہ اپڈیٹ سے اضافہ</span>
+        </div>
+      </article>
+
+      <article class="rate-card">
+        <div class="card-top">
+          <div class="asset-icon" aria-hidden="true">🥈</div>
+          <span class="market-tag" data-i18n="marketTag">پاکستان</span>
+        </div>
+        <h2 class="asset-name" data-i18n="silverName">چاندی</h2>
+        <p class="asset-detail" data-i18n="silverDetail">خالص چاندی</p>
+        <div class="price" id="silverPrice"></div>
+        <div class="unit" data-i18n="silverUnit">فی تولہ</div>
+        <div class="trend down">
+          <span class="trend-arrow" aria-hidden="true">▼</span>
+          <span data-i18n="silverTrend">گزشتہ اپڈیٹ سے کمی</span>
+        </div>
+      </article>
+
+      <article class="rate-card">
+        <div class="card-top">
+          <div class="asset-icon" aria-hidden="true">💵</div>
+          <span class="market-tag" data-i18n="marketTag">پاکستان</span>
+        </div>
+        <h2 class="asset-name" data-i18n="usdName">امریکی ڈالر</h2>
+        <p class="asset-detail" data-i18n="usdDetail">انٹر بینک ایکسچینج</p>
+        <div class="price" id="usdPrice"></div>
+        <div class="unit" data-i18n="usdUnit">فی 1 امریکی ڈالر</div>
+        <div class="trend up">
+          <span class="trend-arrow" aria-hidden="true">▲</span>
+          <span data-i18n="usdTrend">گزشتہ اپڈیٹ سے اضافہ</span>
+        </div>
+      </article>
+
+      <article class="rate-card">
+        <div class="card-top">
+          <div class="asset-icon" aria-hidden="true">⛽</div>
+          <span class="market-tag" data-i18n="marketTag">پاکستان</span>
+        </div>
+        <h2 class="asset-name" data-i18n="petrolName">پٹرول</h2>
+        <p class="asset-detail" data-i18n="petrolDetail">موٹر اسپرٹ</p>
+        <div class="price" id="petrolPrice"></div>
+        <div class="unit" data-i18n="petrolUnit">فی لیٹر</div>
+        <div class="trend down">
+          <span class="trend-arrow" aria-hidden="true">▼</span>
+          <span data-i18n="petrolTrend">گزشتہ اپڈیٹ سے کمی</span>
+        </div>
+      </article>
+    </section>
+
+    <aside class="notice">
+      <span class="notice-icon" aria-hidden="true">ℹ️</span>
+      <span data-i18n="notice">
+        یہ ڈیمو ہے: دکھائی گئی قیمتیں صرف نمونہ ہیں اور لائیو مارکیٹ ڈیٹا نہیں۔ خرید و فروخت سے پہلے مستند ذریعہ سے نرخ کی تصدیق کریں۔
+      </span>
+    </aside>
+  </main>
+
+  <footer class="container">
+    <span data-i18n="footer">پاکستان ریٹ ٹریکر — معلوماتی مقصد کے لیے</span>
+  </footer>
+
+  <script>
+    const translations = {
+      ur: {
+        brand: "پاکستان ریٹ ٹریکر",
+        brandCaption: "پاکستان کے اہم مارکیٹ نرخ",
+        eyebrow: "مارکیٹ اپڈیٹ",
+        title: "پاکستان کے آج کے ریٹس",
+        intro: "سونا، چاندی، امریکی ڈالر اور پٹرول کے تازہ ترین نرخ ایک ہی جگہ دیکھیں۔",
+        todayLabel: "آج کی تاریخ",
+        demoBadge: "نمونہ نرخ",
+        marketTag: "پاکستان",
+        goldName: "سونا — 24 قیراط",
+        goldDetail: "خالص سونا",
+        goldUnit: "فی تولہ",
+        goldTrend: "گزشتہ اپڈیٹ سے اضافہ",
+        silverName: "چاندی",
+        silverDetail: "خالص چاندی",
+        silverUnit: "فی تولہ",
+        silverTrend: "گزشتہ اپڈیٹ سے کمی",
+        usdName: "امریکی ڈالر",
+        usdDetail: "انٹر بینک ایکسچینج",
+        usdUnit: "فی 1 امریکی ڈالر",
+        usdTrend: "گزشتہ اپڈیٹ سے اضافہ",
+        petrolName: "پٹرول",
+        petrolDetail: "موٹر اسپرٹ",
+        petrolUnit: "فی لیٹر",
+        petrolTrend: "گزشتہ اپڈیٹ سے کمی",
+        notice: "یہ ڈیمو ہے: دکھائی گئی قیمتیں صرف نمونہ ہیں اور لائیو مارکیٹ ڈیٹا نہیں۔ خرید و فروخت سے پہلے مستند ذریعہ سے نرخ کی تصدیق کریں۔",
+        footer: "پاکستان ریٹ ٹریکر — معلوماتی مقصد کے لیے",
+        languageButton: "English"
+      },
+      en: {
+        brand: "Pakistan Rate Tracker",
+        brandCaption: "Key market rates across Pakistan",
+        eyebrow: "MARKET UPDATE",
+        title: "Today’s Rates in Pakistan",
+        intro: "View gold, silver, the US dollar, and petrol rates all in one place.",
+        todayLabel: "Today’s date",
+        demoBadge: "Sample rates",
+        marketTag: "Pakistan",
+        goldName: "Gold — 24 Karat",
+        goldDetail: "Pure gold",
+        goldUnit: "per tola",
+        goldTrend: "Up since last update",
+        silverName: "Silver",
+        silverDetail: "Pure silver",
+        silverUnit: "per tola",
+        silverTrend: "Down since last update",
+        usdName: "US Dollar",
+        usdDetail: "Interbank exchange",
+        usdUnit: "per 1 US dollar",
+        usdTrend: "Up since last update",
+        petrolName: "Petrol",
+        petrolDetail: "Motor spirit",
+        petrolUnit: "per litre",
+        petrolTrend: "Down since last update",
+        notice: "Demo only: displayed prices are illustrative sample values, not live market data. Verify rates with a trusted source before making a transaction.",
+        footer: "Pakistan Rate Tracker — for informational purposes",
+        languageButton: "اردو"
+      }
+    };
+
+    const sampleRates = {
+      gold: 285000,
+      silver: 3420,
+      usd: 278.50,
+      petrol: 266.17
+    };
+
+    let currentLanguage = "ur";
+
+    function formatNumber(value, language, decimals = 0) {
+      const locale = language === "ur" ? "ur-PK" : "en-PK";
+      return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function renderRates() {
+      const lang = currentLanguage;
+      document.getElementById("goldPrice").textContent =
+        `₨ ${formatNumber(sampleRates.gold, lang)}`;
+      document.getElementById("silverPrice").textContent =
+        `₨ ${formatNumber(sampleRates.silver, lang)}`;
+      document.getElementById("usdPrice").textContent =
+        `₨ ${formatNumber(sampleRates.usd, lang, 2)}`;
+      document.getElementById("petrolPrice").textContent =
+        `₨ ${formatNumber(sampleRates.petrol, lang, 2)}`;
+    }
+
+    function renderDate() {
+      const locale = currentLanguage === "ur" ? "ur-PK" : "en-PK";
+      document.getElementById("todayDate").textContent =
+        new Intl.DateTimeFormat(locale, {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }).format(new Date());
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        element.textContent = translations[language][key];
+      });
+
+      document.getElementById("languageButtonText").textContent =
+        translations[language].languageButton;
+
+      renderDate();
+      renderRates();
+    }
+
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      setLanguage(currentLanguage === "ur" ? "en" : "ur");
+    });
+
+    setLanguage(currentLanguage);
+  </script>
+</body>
+</html>
